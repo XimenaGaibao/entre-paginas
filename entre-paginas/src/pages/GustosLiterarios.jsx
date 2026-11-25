@@ -1,5 +1,6 @@
 import { useState } from "react";
-import libros from "../data/books.json";
+import libros from "../data/books.json"
+import { useNavigate } from "react-router-dom";
 
 // Recupera las preferencias almacenadas en el navegador
 const obtenerPreferencias = () => {
@@ -15,6 +16,10 @@ const obtenerPreferencias = () => {
 
 // Componente que permite al usuario seleccionar sus gustos literarios
 const GustosLiterarios = () => {
+
+  // Permite navegar
+  const navigate = useNavigate()
+
   // Guarda los géneros favoritos seleccionados por el usuario
   // Inicialmente el arreglo está vacío porque no hay géneros seleccionados
   const [generosFavoritos, setGenerosFavoritos] = useState(
@@ -78,13 +83,13 @@ const GustosLiterarios = () => {
   const guardarPreferencias = () => {
     // Valida que el usuario haya seleccionado al menos un género
     if (generosFavoritos.length === 0) {
-      setMensaje("Selecciona al menos un género literario.");
-      return;
+      setMensaje("Selecciona al menos un género literario.")
+      return
     }
 
     // Valida que haya seleccionado entre uno y tres libros
     if (librosFavoritos.length === 0 || librosFavoritos.length > 3) {
-      setMensaje("Selecciona entre uno y tres libros favoritos.");
+      setMensaje("Selecciona entre uno y tres libros favoritos");
       return;
     }
 
@@ -102,7 +107,9 @@ const GustosLiterarios = () => {
         JSON.stringify(preferencias),
       );
 
-      setMensaje("Tus preferencias se guardaron correctamente.");
+      // Despues de guardar redirige
+      setMensaje("Tus preferencias se guardaron correctamente")
+      navigate("/recomendaciones")
     } catch {
       setMensaje("No se pudieron guardar tus preferencias.");
     }
@@ -272,7 +279,7 @@ const GustosLiterarios = () => {
     onClick={guardarPreferencias}
     className="mt-5 w-full cursor-pointer rounded-lg bg-amber-800 px-5 py-4 font-mono text-xs font-medium text-white transition-colors hover:bg-amber-900"
   >
-    Guardar mis preferencias
+    Descubrir recomendaciones
   </button>
 
   {/* Muestra el mensaje de confirmación o validación */}

@@ -6,6 +6,7 @@ import MisLibros from "./pages/MisLibros"
 import Perfil from "./pages/Perfil"
 import BottomNav from "./components/BottomNav"
 import GustosLiterarios from "./pages/GustosLiterarios"
+import Recomendaciones from "./pages/Recomendaciones"
 import "./styles/App.css"
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route path= "/mis-libros" element= {<MisLibros/>} />
         <Route path= "/perfil" element= {<Perfil/>} />
         <Route path= "/gustos-literarios" element= {<GustosLiterarios/>} />
+        <Route path="/recomendaciones" element = {<Recomendaciones/>} />
       </Routes>
 
       <BottomNav/>
