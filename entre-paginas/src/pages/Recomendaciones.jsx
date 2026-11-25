@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom"
 import recomendarLibros from "../services/RecomendacionService"
 import RecomendacionCard from "../components/RecomendacionCard"
-import Header from "../components/Header"
+
 
 // Recupera las preferencias guardadas en el navegador
 const obtenerPreferencias = () => {
@@ -29,7 +29,7 @@ const Recomendaciones = () => {
 
   return (
     <>
-      <Header />
+
 
       <main className="home pb-24 font-mono">
 

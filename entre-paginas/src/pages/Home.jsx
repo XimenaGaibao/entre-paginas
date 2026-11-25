@@ -1,6 +1,5 @@
 import libros from "../data/books.json";
 import LibroCard from "../components/LibroCard";
-import Header from "../components/Header";
 import Buscador from "../components/Buscador";
 import FiltroGenero from "../components/FiltroGenero";
 import { useState } from "react";
@@ -35,7 +34,6 @@ function Home() {
 
   return (
     <div className="font-mono">
-      <Header />
 
       <main className="home pb-24 md:pb-8">
         {/* Presentación de la página principal */}

@@ -1,35 +1,29 @@
+import { Link } from "react-router-dom";
+import { Search } from "lucide-react"
+import DesktopNav from "./DesktopNav"
 
 const Header = () => {
   return (
     <header className="header">
-        <a href="/" className="header-logo">
-         Entre Páginas
-        </a>
+      <Link to="/" className="header-logo">
+        Entre Páginas
+      </Link>
 
-        <div className="header-actions">
-            <button className="header-icon"
-            type="button"
-            aria-label="Buscar libros"
-            onClick={() => {
-                document.getElementById("buscador-libros")?.focus()
-            }}>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m20 20-4-4" />
-                </svg>
-            </button>
-            <div className="header-avatar" aria-label="Perfil">X</div>
-        </div>
+      <DesktopNav />
+      <div className="header-actions">
+        <Link to="/buscar" className="header-search" aria-label="Buscar libros">
+          <Search size={22} strokeWidth={1.5} />
+        </Link>
+        <Link
+          to="/perfil"
+          className="header-avatar"
+          aria-label="Ir a mi perfil"
+        >
+          X
+        </Link>
+      </div>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;
