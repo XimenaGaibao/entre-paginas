@@ -1,13 +1,12 @@
-
-import libros from "../data/books.json"
-import LibroCard from "../components/LibroCard"
-import Header from "../components/Header"
-import Buscador from "../components/Buscador"
-import FiltroGenero from "../components/FiltroGenero"
-import { useState } from "react"
+import libros from "../data/books.json";
+import LibroCard from "../components/LibroCard";
+import Header from "../components/Header";
+import Buscador from "../components/Buscador";
+import FiltroGenero from "../components/FiltroGenero";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Home() {
-
   // Estados que guardan el texto de búsqueda y el género seleccionado
   const [busqueda, setBusqueda] = useState("");
   const [generoSeleccionado, setGeneroSeleccionado] = useState("Todos");
@@ -17,7 +16,6 @@ function Home() {
 
   // Filtra los libros según la búsqueda y el género seleccionado
   const librosFiltrados = libros.filter((libro) => {
-
     // Convierte el texto a minúsculas y elimina espacios sobrantes
     const texto = busqueda.toLocaleLowerCase("es").trim();
 
@@ -40,7 +38,6 @@ function Home() {
       <Header />
 
       <main className="home pb-24 md:pb-8">
-
         {/* Presentación de la página principal */}
         <div className="mb-6">
           <span className="font-mono text-xs font-medium uppercase tracking-widest text-amber-800">
@@ -55,6 +52,29 @@ function Home() {
             Encuentra historias que conecten con tus gustos literarios
           </p>
         </div>
+
+        {/* Acceso a las recomendaciones personalizadas */}
+        <section className="mb-8 rounded-xl border border-amber-200 bg-amber-50 p-6">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-amber-800">
+            Selección personal
+          </span>
+
+          <h2 className="mt-3 font-serif text-3xl font-medium text-stone-900">
+            Libros para ti
+          </h2>
+
+          <p className="mt-2 font-mono text-xs leading-relaxed text-stone-600">
+            Descubre nuevas lecturas segun tus gustos y libros favoritos.
+          </p>
+
+          {/* Navega hacia la pantalla de recomendaciones */}
+          <Link
+            to="/recomendaciones"
+            className="mt-5 inline-block rounded-lg bg-amber-800 px-4 py-3 font-mono text-xs text-white no-underline transition-colors hover:bg-amber-900"
+          >
+            Explorar recomendaciones
+          </Link>
+        </section>
 
         {/* Envía el estado de búsqueda y su función de actualización al buscador */}
         <Buscador busqueda={busqueda} setBusqueda={setBusqueda} />
@@ -91,7 +111,7 @@ function Home() {
               className="mt-3 cursor-pointer font-mono text-xs font-medium text-amber-800 underline underline-offset-4"
               onClick={() => {
                 setBusqueda("");
-                setGeneroSeleccionado("Todos")
+                setGeneroSeleccionado("Todos");
               }}
             >
               Limpiar filtros
@@ -100,7 +120,7 @@ function Home() {
         )}
       </main>
     </div>
-  )
+  );
 }
 
-export default Home
+export default Home;
