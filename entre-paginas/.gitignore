@@ -1,0 +1,27 @@
+# Entornos virtuales de Python
+.venv/
+venv/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Dependencias del frontend
+node_modules/
+dist/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Archivos de pruebas
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
