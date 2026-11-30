@@ -1,3 +1,5 @@
+import { obtenerLibroPorId } from "./libros";
+
 // Clave utilizada para almacenar en LocalStorage
 const KEY_BIBLIOTECA = "bibliotecaPersonal"
 
@@ -87,4 +89,40 @@ export const libroGuardado = (id) => {
   const biblioteca = obtenerBiblioteca();
 
   return biblioteca.some((libro) => libro.id === id)
+}
+
+// Obtener la biblioteca con la información real de los libros
+export const obtenerBibliotecaCompleta = async (
+  biblioteca = obtenerBiblioteca()
+) => {
+
+  // Consultar los libros guardados desde FastAPI
+  const resultados = await Promise.allSettled(
+    biblioteca.map(async (registro) => {
+
+      const libro = await obtenerLibroPorId(registro.id);
+
+      // Combinar la información del libro con su estado de lectura
+      return {
+        ...libro,
+        ...registro
+      }
+
+    })
+  )
+
+  // Obtener las consultas exitosas
+  const libros = resultados
+    .filter((resultado) => resultado.status === "fulfilled")
+    .map((resultado) => resultado.value);
+
+  // Identificar las consultas que fallaron
+  const fallidos = resultados
+    .filter((resultado) => resultado.status === "rejected")
+    .length;
+
+  return {
+    libros,
+    fallidos
+  }
 }
