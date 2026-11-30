@@ -1,8 +1,5 @@
-
-import libros from "../data/books.json"
-
 // Calcula las estadísticas de lectura del usuario
-const calcularEstadisticas = (biblioteca) => {
+const calcularEstadisticas = (biblioteca, libros = []) => {
 
   // Cantidad total de libros guardados
   const totalLibros = biblioteca.length
@@ -21,7 +18,6 @@ const calcularEstadisticas = (biblioteca) => {
   ).length
 
   // Calcula el porcentaje de libros terminados
-  // Evita dividir entre cero cuando la biblioteca está vacía
   const porcentajeLeidos = totalLibros > 0
     ? Math.round((leidos / totalLibros) * 100)
     : 0
@@ -31,24 +27,31 @@ const calcularEstadisticas = (biblioteca) => {
     (libro) => libro.estado === "leido"
   )
 
-  // Objeto que almacena la cantidad de libros leídos por género
+  // Relaciona los identificadores con los datos de los libros
+  const librosPorId = new Map(
+    libros.map((libro) => [libro.id, libro])
+  )
+
+  // Almacena la cantidad de libros leídos por género
   const conteoGeneros = {}
 
   librosTerminados.forEach((registro) => {
 
-    // Busca la información del libro en el catálogo
-    const libro = libros.find(
-      (libro) => libro.id === registro.id
-    )
+    const libro = librosPorId.get(registro.id)
 
-    // Si existe el libro, incrementa el contador de su género
-    if (libro) {
+    // Incrementar el contador del género principal
+    if (
+      libro &&
+      libro.genero &&
+      libro.genero !== "Sin clasificar"
+    ) {
       conteoGeneros[libro.genero] =
         (conteoGeneros[libro.genero] || 0) + 1
     }
+
   })
 
-  // Convierte el objeto de géneros en un arreglo
+  // Convierte los géneros en un arreglo ordenado
   const generosLeidos = Object.entries(conteoGeneros)
     .map(([genero, cantidad]) => ({
       genero,
