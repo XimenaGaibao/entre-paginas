@@ -12,10 +12,10 @@ class Preferencia(Base):
     __tablename__ = "preferencias"
 
     # Cada usuario puede tener un registro de preferencias
-    id_usuario: Mapped[uuid.UUID] = mapped_column(
+    idUsuario: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
         ForeignKey(
-            "usuarios.id_usuario",
+            "usuarios.idUsuario",
             ondelete="CASCADE"
         ),
         primary_key=True

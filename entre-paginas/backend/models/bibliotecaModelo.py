@@ -5,7 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from database.connection import Base
 
-class Bibilioteca(Base):
+class Biblioteca(Base):
     
     __tablename__ = "biblioteca"
     
