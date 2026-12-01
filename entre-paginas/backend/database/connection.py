@@ -1,13 +1,27 @@
 import os
 from pathlib import Path
-from dotenv import load_dotenv
+from dotenv import load_dotenv,  dotenv_values
 from sqlalchemy import create_engine, URL
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-# Cargar las variables de entorno desde backend/.env
+# Ruta base del backend
 RUTA_BASE = Path(__file__).resolve().parent.parent
 
-load_dotenv(RUTA_BASE / ".env", override=True)
+# Seleccionar el archivo de entorno
+ARCHIVO_ENV = os.getenv("ENV_FILE", ".env")
+RUTA_ENV = RUTA_BASE / ARCHIVO_ENV
+
+# Verificar la configuracion de pruebas
+if ARCHIVO_ENV == ".env.test":
+
+    if not RUTA_ENV.is_file():
+        raise RuntimeError("No existe el archivo .env.test")
+
+    if dotenv_values(RUTA_ENV).get("DB_NAME") != "db_EP_test":
+        raise RuntimeError("Base de datos de pruebas incorrecta")
+
+# Cargar las variables de entorno
+load_dotenv(RUTA_ENV, override=True)
 
 # Configurar la conexion con PostgreSQL
 DATABASE_URL = URL.create(
