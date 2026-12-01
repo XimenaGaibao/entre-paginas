@@ -21,9 +21,10 @@ class Usuario(Base):
     )
     
     correo: Mapped[str] = mapped_column(
-        String(150),
-        nullable=False
-    )
+    String(150),
+    unique=True,
+    nullable=False
+)
     
     contrasena: Mapped[str] = mapped_column(
         Text,
